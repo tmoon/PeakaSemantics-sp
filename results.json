@@ -1,14 +1,142 @@
 [
   {
-    "database": "AIRLINES",
-    "question": "What is the distance of the longest route where Abakan is either the departure or destination city (in kilometers)?",
-    "result": "{\"data\":[[{\"dataType\":\"double\",\"name\":\"longest_distance\",\"order\":0,\"value\":3484.150460009601}]],\"reasoning\":\"To find the longest route where Abakan is either the departure or destination city, we first need to identify all flights where Abakan is involved. We do this by joining the 'flights' table with the 'airports_data' table to get the coordinates of the departure and arrival airports. We then filter for flights where either the departure or arrival city is Abakan. Using the Haversine formula, we calculate the distance between these airports. Finally, we select the maximum distance from these calculated distances to find the longest route.\",\"sql\":\"WITH city_pairs AS (SELECT DISTINCT f.departure_airport, f.arrival_airport, (CAST(SPLIT_PART(TRIM(BOTH '()' FROM ad1.coordinates), ',', 2) AS DOUBLE) * PI() / 180) AS lat1, (CAST(SPLIT_PART(TRIM(BOTH '()' FROM ad1.coordinates), ',', 1) AS DOUBLE) * PI() / 180) AS lon1, (CAST(SPLIT_PART(TRIM(BOTH '()' FROM ad2.coordinates), ',', 2) AS DOUBLE) * PI() / 180) AS lat2, (CAST(SPLIT_PART(TRIM(BOTH '()' FROM ad2.coordinates), ',', 1) AS DOUBLE) * PI() / 180) AS lon2 FROM \\\"airlines\\\".\\\"airlines\\\".\\\"flights\\\" AS f JOIN \\\"airlines\\\".\\\"airlines\\\".\\\"airports_data\\\" AS ad1 ON f.departure_airport = ad1.airport_code JOIN \\\"airlines\\\".\\\"airlines\\\".\\\"airports_data\\\" AS ad2 ON f.arrival_airport = ad2.airport_code WHERE ad1.city LIKE '%Abakan%' OR ad2.city LIKE '%Abakan%'), city_distances AS (SELECT departure_airport, arrival_airport, 2 * 6371 * ASIN(SQRT(SIN((lat2 - lat1) / 2) * SIN((lat2 - lat1) / 2) + COS(lat1) * COS(lat2) * SIN((lon2 - lon1) / 2) * SIN((lon2 - lon1) / 2))) AS distance FROM city_pairs) SELECT MAX(distance) AS longest_distance FROM city_distances\",\"summary\":\"The longest route where Abakan is either the departure or destination city is approximately 3,484.15 kilometers.\"}",
-    "response_time": 30
+    "database": "BANK_SALES_TRADING",
+    "question": "For veg whsle data, can you analyze our financial performance over the years 2020 to 2023? I need insights into the average wholesale price, maximum wholesale price, minimum wholesale price, wholesale price difference, total wholesale price, total selling price, average loss rate, total loss, and profit for each category within each year. Round all calculated values to two decimal places.",
+    "result-file": "sf_local285",
+    "result": "ERROR 500: {\"statusCode\":500,\"message\":\"Internal server error\"}",
+    "response_time": 1
   },
   {
-    "database": "AIRLINES",
-    "question": "Distribute all the unique city pairs into the distance ranges 0, 1000, 2000, 3000, 4000, 5000, and 6000+, based on their average distance of all routes between them. Then how many pairs are there in the distance range with the fewest unique city paires? Use haversine formula.",
-    "result": "{\"data\":[[{\"dataType\":\"varchar(9)\",\"name\":\"distance_range\",\"order\":0,\"value\":\"5000-6000\"},{\"dataType\":\"bigint\",\"name\":\"pair_count\",\"order\":1,\"value\":6}]],\"reasoning\":\"The query calculates the average distance between unique city pairs using the Haversine formula, which is suitable for calculating distances between two points on the Earth's surface given their latitude and longitude. The distances are then categorized into specified ranges (0-1000, 1000-2000, etc.). Finally, it counts the number of city pairs in each distance range and selects the range with the fewest pairs. The query uses CTEs to organize the steps: calculating distances, averaging them, categorizing into ranges, and counting pairs per range.\",\"sql\":\"WITH city_pairs AS (SELECT DISTINCT f.departure_airport, f.arrival_airport, (CAST(SPLIT_PART(TRIM(BOTH '()' FROM ad1.coordinates), ',', 2) AS DOUBLE) * PI() / 180) AS lat1, (CAST(SPLIT_PART(TRIM(BOTH '()' FROM ad1.coordinates), ',', 1) AS DOUBLE) * PI() / 180) AS lon1, (CAST(SPLIT_PART(TRIM(BOTH '()' FROM ad2.coordinates), ',', 2) AS DOUBLE) * PI() / 180) AS lat2, (CAST(SPLIT_PART(TRIM(BOTH '()' FROM ad2.coordinates), ',', 1) AS DOUBLE) * PI() / 180) AS lon2 FROM \\\"airlines\\\".\\\"airlines\\\".\\\"flights\\\" AS f JOIN \\\"airlines\\\".\\\"airlines\\\".\\\"airports_data\\\" AS ad1 ON f.departure_airport = ad1.airport_code JOIN \\\"airlines\\\".\\\"airlines\\\".\\\"airports_data\\\" AS ad2 ON f.arrival_airport = ad2.airport_code), city_distances AS (SELECT departure_airport, arrival_airport, 2 * 6371 * ASIN(SQRT(SIN((lat2 - lat1) / 2) * SIN((lat2 - lat1) / 2) + COS(lat1) * COS(lat2) * SIN((lon2 - lon1) / 2) * SIN((lon2 - lon1) / 2))) AS distance FROM city_pairs), avg_distances AS (SELECT departure_airport, arrival_airport, AVG(distance) AS avg_distance FROM city_distances GROUP BY 1, 2), distance_ranges AS (SELECT departure_airport, arrival_airport, avg_distance, CASE WHEN avg_distance < 1000 THEN '0-1000' WHEN avg_distance < 2000 THEN '1000-2000' WHEN avg_distance < 3000 THEN '2000-3000' WHEN avg_distance < 4000 THEN '3000-4000' WHEN avg_distance < 5000 THEN '4000-5000' WHEN avg_distance < 6000 THEN '5000-6000' ELSE '6000+' END AS distance_range FROM avg_distances), range_counts AS (SELECT distance_range, COUNT(*) AS pair_count FROM distance_ranges GROUP BY 1) SELECT * FROM range_counts ORDER BY pair_count LIMIT 1\",\"summary\":\"The analysis shows that the distance range with the fewest unique city pairs is between 5000 and 6000 kilometers. There are 6 unique city pairs in this range.\"}",
-    "response_time": 32
+    "database": "CENSUS_BUREAU_ACS_2",
+    "question": "What are the top 5 states with the highest average median income difference from 2015 to 2018? also provide the average number of vulnerable employees across various industries for these states, using data from the ACS 5-Year Estimates for 2017.",
+    "result-file": "sf_bq429",
+    "result": "ERROR 500: {\"statusCode\":500,\"message\":\"Internal server error\"}",
+    "response_time": 1
+  },
+  {
+    "database": "PANCANCER_ATLAS_1",
+    "question": "Calculate the chi-square value to assess the association between histological types and the presence of CDH1 gene mutations in BRCA patients using data from the PanCancer Atlas. Focus on patients with known histological types and consider only reliable mutation entries.  Exclude any histological types or mutation statuses with marginal totals less than or equal to 10. Match clinical and mutation data using ParticipantBarcode",
+    "result-file": "sf_bq159",
+    "result": "ERROR 500: {\"statusCode\":500,\"message\":\"Internal server error\"}",
+    "response_time": 1
+  },
+  {
+    "database": "TCGA_MITELMAN",
+    "question": "Identify the case barcodes from the TCGA-LAML study with the highest weighted average copy number in cytoband 15q11 on chromosome 15, using segment data and cytoband overlaps from TCGA's genomic and Mitelman databases.",
+    "result-file": "sf_bq176",
+    "result": "ERROR 500: {\"statusCode\":500,\"message\":\"Internal server error\"}",
+    "response_time": 1
+  },
+  {
+    "database": "ORACLE_SQL",
+    "question": "What is the average total quantity across all final packaging combinations, considering all items contained within each combination?",
+    "result-file": "sf_local269",
+    "result": "ERROR 500: {\"statusCode\":500,\"message\":\"Internal server error\"}",
+    "response_time": 1
+  },
+  {
+    "database": "GITHUB_REPOS",
+    "question": "Extract and count the frequency of all package names listed in the require section of JSON-formatted content",
+    "result-file": "sf_bq377",
+    "result": "ERROR 500: {\"statusCode\":500,\"message\":\"Internal server error\"}",
+    "response_time": 1
+  },
+  {
+    "database": "THELOOK_ECOMMERCE",
+    "question": "Can you provide me with the emails of the top 10 users who have the highest average order value, considering only those users who registered in 2019 and made purchases within the same year?",
+    "result-file": "sf_bq265",
+    "result": "ERROR 500: {\"statusCode\":500,\"message\":\"Internal server error\"}",
+    "response_time": 1
+  },
+  {
+    "database": "DEATH",
+    "question": "Please tell me the total and Black deaths due to vehicle-related incidents and firearms separately, for each age from 12 to 18.",
+    "result-file": "sf_bq072",
+    "result": "ERROR 500: {\"statusCode\":500,\"message\":\"Internal server error\"}",
+    "response_time": 1
+  },
+  {
+    "database": "IDC",
+    "question": "Could you construct a structured clean dataset from `dicom_all` for me? It should retrieve digital slide microscopy (SM) images from the TCGA-LUAD and TCGA-LUSC datasets and meet the requirements in `dicom_dataset_selection.md`. The target labels are tissue type and cancer subtype.",
+    "result-file": "sf_bq070",
+    "result": "ERROR 500: {\"statusCode\":500,\"message\":\"Internal server error\"}",
+    "response_time": 1
+  },
+  {
+    "database": "PATENTSVIEW",
+    "question": "I wonder which patents within CPC subsection 'C05' or group 'A01G' in the USA have at least one forward or backward citations within one month of their application dates. Give me the ids, titles, application date, forward/backward citation counts and summary texts.",
+    "result-file": "sf_bq052",
+    "result": "ERROR 500: {\"statusCode\":500,\"message\":\"Internal server error\"}",
+    "response_time": 1
+  },
+  {
+    "database": "E_COMMERCE",
+    "question": "Could you tell me the number of orders, average payment per order and customer lifespan in weeks of the 3 custumers with the highest average payment per order. Attention: I want the lifespan in float number if it's longer than one week, otherwise set it to be 1.0.",
+    "result-file": "sf_local004",
+    "result": "ERROR 500: {\"statusCode\":500,\"message\":\"Internal server error\"}",
+    "response_time": 1
+  },
+  {
+    "database": "STACKOVERFLOW",
+    "question": "How do the average reputation and number of badges vary among Stack Overflow users based on the number of complete years they have been members, considering only those who joined on or before October 1, 2021?",
+    "result-file": "sf_bq121",
+    "result": "ERROR 500: {\"statusCode\":500,\"message\":\"Internal server error\"}",
+    "response_time": 1
+  },
+  {
+    "database": "CALIFORNIA_TRAFFIC_COLLISION",
+    "question": "Help me respectively caulculate the percentage of motorcycle accident fatalities involving riders who were wearing helmets and those who weren't?",
+    "result-file": "sf_local015",
+    "result": "ERROR 500: {\"statusCode\":500,\"message\":\"Internal server error\"}",
+    "response_time": 1
+  },
+  {
+    "database": "SAN_FRANCISCO_PLUS",
+    "question": "Can you provide the details of the top 5 longest bike share trips that started during the second half of 2017, including the trip ID, duration in seconds, start date, start station name, route (start station to end station), bike number, subscriber type, member's birth year, current age, age classification, gender, and the region name of the start station? Please exclude trips where the start station name, member's birth year, or member's gender is not specified.",
+    "result-file": "sf_bq294",
+    "result": "ERROR 500: {\"statusCode\":500,\"message\":\"Internal server error\"}",
+    "response_time": 1
+  },
+  {
+    "database": "TCGA",
+    "question": "What are the RNA expression levels of the genes MDM2, TP53, CDKN1A, and CCNE1, along with associated clinical information, in bladder cancer patients with CDKN2A mutations in the 'TCGA-BLCA' project?  Use clinical data from the Genomic Data Commons Release 39, data about somatic mutations derived from the hg19 human genome reference in Feb 2017.",
+    "result-file": "sf_bq043",
+    "result": "ERROR 500: {\"statusCode\":500,\"message\":\"Internal server error\"}",
+    "response_time": 1
+  },
+  {
+    "database": "CENSUS_GALAXY__ZIP_CODE_TO_BLOCK_GROUP_SAMPLE",
+    "question": "Determine the population distribution within each block group relative to its census tract in New York State using 2021 ACS data. Include block group ID, census value, state county tract ID, total tract population, and the population ratio of each block group.",
+    "result-file": "sf011",
+    "result": "ERROR 500: {\"statusCode\":500,\"message\":\"Internal server error\"}",
+    "response_time": 1
+  },
+  {
+    "database": "PATENTS",
+    "question": "How many U.S. publications related to IoT (where the abstract includes the phrase 'internet of things') were filed each month from 2008 to 2022, including months with no filings?",
+    "result-file": "sf_bq033",
+    "result": "ERROR 500: {\"statusCode\":500,\"message\":\"Internal server error\"}",
+    "response_time": 1
+  },
+  {
+    "database": "GLOBAL_WEATHER__CLIMATE_DATA_FOR_BI",
+    "question": "Assuming today is April 1, 2024, I would like to know the daily snowfall amounts greater than 6 inches for each U.S. postal code during the week ending after the first two full weeks of the previous year. Show the postal code, date, and snowfall amount.",
+    "result-file": "sf001",
+    "result": "ERROR 500: {\"statusCode\":500,\"message\":\"Internal server error\"}",
+    "response_time": 1
+  },
+  {
+    "database": "BANK_SALES_TRADING",
+    "question": "Could you calculate the highest daily balance each customer had within each month? Treat any negative daily balances as zero. Then, for each month, add up these maximum daily balances across all customers to get a monthly total.",
+    "result-file": "sf_local300",
+    "result": "ERROR 500: {\"statusCode\":500,\"message\":\"Internal server error\"}",
+    "response_time": 1
+  },
+  {
+    "database": "FINANCE__ECONOMICS",
+    "question": "As of December 31, 2022, list the top 10 active large banks, each with assets over $10 billion, that have the highest percentage of uninsured assets based on quarterly estimates. Provide the names of these banks and their respective percentages of uninsured assets.",
+    "result-file": "sf002",
+    "result": "ERROR 500: {\"statusCode\":500,\"message\":\"Internal server error\"}",
+    "response_time": 1
   }
 ]

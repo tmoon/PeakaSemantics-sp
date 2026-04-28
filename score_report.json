@@ -1,0 +1,37 @@
+{
+  "overall": {
+    "passed": 1,
+    "total": 2,
+    "pct": 50.0
+  },
+  "per_database": {
+    "AIRLINES": {
+      "passed": 1,
+      "total": 1
+    },
+    "BANK_SALES_TRADING": {
+      "passed": 0,
+      "total": 1
+    }
+  },
+  "failure_buckets": {
+    "pass": 1,
+    "no_data_returned": 1
+  },
+  "detail": [
+    {
+      "result_file": "sf_local009",
+      "database": "AIRLINES",
+      "passed": true,
+      "bucket": "pass",
+      "response_time": 30
+    },
+    {
+      "result_file": "sf_local285",
+      "database": "BANK_SALES_TRADING",
+      "passed": false,
+      "bucket": "no_data_returned",
+      "response_time": 71
+    }
+  ]
+}
